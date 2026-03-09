@@ -4,280 +4,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análise Estratégica: Mercado de Kombucha no Brasil</title>
+    <title>Análise Estratégica: Mercado de Kombucha no Brasil | Live Consultoria</title>
+
+    <!-- Tailwind CSS (via CDN para produtividade) -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fontes Cinéticas e Adaptativas -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Merriweather:wght@300;400;700&display=swap"
         rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        kombucha: {
-                            50: '#fdf8f6',
-                            100: '#f2e8e5',
-                            200: '#eaddd7',
-                            300: '#e0cec7',
-                            400: '#d2bab0',
-                            500: '#a37c6b',
-                            600: '#8c6858',
-                            700: '#735244',
-                            800: '#5c4136',
-                            900: '#432e26',
-                        },
-                        amber: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        }
-                    }
-                }
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Atmosfera (Backgrounds) */
+            --live-deep: #06192a;
+
+            /* Superfícies (Refractive Glass) */
+            --live-glass: rgba(10, 36, 61, 0.70);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(16px) saturate(180%);
+
+            /* Luz & Ação */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #cccccc 50%, #00e800 100%);
+
+            /* Física de Animação (Micro-Springs) */
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+            /* Bordas Inteligentes */
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--live-deep);
+            color: #ffffff;
+            /* Camada Textura (Z -2) */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Camada Luz Dinâmica (Desktop) e Aurora (Mobile) */
+        #flashlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle 600px at var(--x, 50vw) var(--y, 50vh), rgba(0, 232, 0, 0.08), transparent 80%);
+            transition: background 0.1s var(--ease-fluid);
+        }
+
+        @media (hover: none) {
+            #flashlight {
+                background: linear-gradient(135deg, rgba(0, 232, 0, 0.05) 0%, transparent 100%);
+                animation: aurora 10s infinite alternate;
             }
         }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #fafaf9;
-            color: #1c1917;
+
+        @keyframes aurora {
+            0% {
+                transform: scale(1) translateY(0);
+            }
+
+            100% {
+                transform: scale(1.1) translateY(10px);
+            }
         }
 
         h1,
         h2,
         h3,
         h4 {
-            font-family: 'Outfit', sans-serif;
+            line-height: 1.2;
+        }
+
+        .kinetic-text {
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: kineticFlow 5s linear infinite;
+        }
+
+        @keyframes kineticFlow {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            transition: all 0.4s var(--spring-bounce);
         }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #d97706, #a37c6b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .blob {
-            position: absolute;
-            background: radial-gradient(circle, rgba(217, 119, 6, 0.15) 0%, rgba(217, 119, 6, 0) 70%);
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            z-index: -1;
-            filter: blur(40px);
-            animation: move 10s infinite alternate;
-        }
-
-        @keyframes move {
-            from {
-                transform: translate(0, 0) scale(1);
+        @media (hover: hover) {
+            .glass-card:hover {
+                background: var(--live-glass-hover);
+                transform: translateY(-5px) scale(1.01);
+                border-color: var(--border-active);
+                box-shadow: 0 10px 40px var(--live-accent-dim);
             }
+        }
 
-            to {
-                transform: translate(50px, 50px) scale(1.1);
-            }
+        .ghost-neon-btn {
+            background: transparent;
+            border: 1px solid var(--live-accent);
+            color: var(--live-accent);
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s var(--ease-fluid);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.875rem;
+        }
+
+        .ghost-neon-btn:hover,
+        .ghost-neon-btn:active {
+            background: var(--live-accent-dim);
+            transform: scale(0.95);
+            box-shadow: 0 0 15px var(--live-accent-dim);
+        }
+
+        /* Mobile Scroll horizontal oculto */
+        .scrolling-tabs {
+            overflow-x: auto;
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* Internet Explorer 10+ */
+        }
+
+        .scrolling-tabs::-webkit-scrollbar {
+            display: none;
+            /* WebKit */
+        }
+
+        .analytical-mode p {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
         }
     </style>
 </head>
 
-<body class="relative overflow-x-hidden antialiased">
+<body class="antialiased">
 
-    <div class="blob top-0 left-0"></div>
-    <div class="blob bottom-0 right-0 bg-orange-100/40"></div>
+    <div id="flashlight"></div>
 
-    <!-- Hero Section -->
-    <header
-        class="relative px-6 pt-24 pb-16 md:px-12 md:pb-24 max-w-7xl mx-auto flex flex-col items-center text-center">
-        <div
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold mb-6 shadow-sm ring-1 ring-amber-200">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                    d="M10 2a8 8 0 100 16 8 8 0 000-16zM9.5 5.5a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm-1 4.5a1 1 0 011-1h1a1 1 0 011 1v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-4z" />
-            </svg>
-            <span>Market Intelligence // YOLO Mode</span>
-        </div>
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight text-gray-900">
-            O Futuro Líquido:<br><span class="gradient-text">Mercado de Kombucha no Brasil</span>
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-600 max-w-3xl leading-relaxed">
-            Uma análise estratégica profunda do cenário das bebidas funcionais, mapeando tendências, nichos, e rotas de
-            go-to-market.
-        </p>
+    <!-- Header / Logo -->
+    <header class="w-full flex justify-center pt-10 pb-4">
+        <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png"
+            alt="Live Consultoria Logo" class="h-24 object-contain">
     </header>
 
-    <main class="max-w-7xl mx-auto px-6 md:px-12 pb-24 space-y-16">
+    <main class="max-w-5xl mx-auto px-4 md:px-8 pb-32">
 
-        <!-- Overview Grid -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-transform duration-300">
-                <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 text-amber-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-gray-900">CAGR Global Acelerado</h3>
-                <p class="text-gray-600 text-sm">Crescendo <strong class="text-amber-600">9-14% ao ano</strong>. O
-                    mercado global pode passar de impressionantes <strong>$6 Bi</strong> até 2029.</p>
+        <!-- Hero Section -->
+        <section class="text-center pt-8 pb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 kinetic-text">
+                O Crescimento Exponencial da Kombucha
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                Uma análise estratégica profunda do cenário de bebidas funcionais no Brasil. O mapeamento da revolução
+                probiótica orientada por dados, nichos de mercado e estratégias de go-to-market.
+            </p>
+        </section>
+
+        <!-- Dados Globais e Nacionais -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="glass-card p-8">
+                <i data-lucide="globe" class="text-[#00e800] w-10 h-10 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Panorama Global</h3>
+                <p class="text-gray-400 text-sm">Mercado estimado em US$ 2,7–3 Bi em 2023, com projeção para
+                    <strong>mais de US$ 6 Bi até 2029</strong>. CAGR acelerado de 9–14% ao ano.</p>
             </div>
-            <div class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-transform duration-300">
-                <div
-                    class="w-12 h-12 bg-kombucha-100 rounded-2xl flex items-center justify-center mb-6 text-kombucha-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                        </path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-gray-900">Líderes da América Latina</h3>
-                <p class="text-gray-600 text-sm">Brasil é o principal da região, com projeção para <strong
-                        class="text-kombucha-600">$182 Mi até 2030</strong>. Produção saltou 923% nos últimos anos.</p>
+            <div class="glass-card p-8">
+                <i data-lucide="map-pin" class="text-[#00e800] w-10 h-10 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Supremacia Nacional</h3>
+                <p class="text-gray-400 text-sm">O Brasil lidera a América Latina. Estimativas apontam US$ 100 Mi em
+                    2024 e <strong>US$ 182 Mi até 2030</strong>. Produção saltou 923% após regulamentação do MAPA (249
+                    fabricantes).</p>
             </div>
-            <div class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-transform duration-300">
-                <div class="w-12 h-12 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 text-teal-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
-                        </path>
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold mb-3 text-gray-900">Driver de Defesa a Saúde</h3>
-                <p class="text-gray-600 text-sm">Fator N°1 de compra são os <strong>benefícios para a saúde
-                        (probióticos)</strong>, seguido por sabor e preço. Mais de 80% acreditam na eficácia.</p>
+            <div class="glass-card p-8">
+                <i data-lucide="users" class="text-[#00e800] w-10 h-10 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">O Consumidor Típico</h3>
+                <p class="text-gray-400 text-sm">21 a 40 anos, perfil feminino predominante no Sudeste, alta
+                    escolaridade e renda média. <strong>Mais de 80% buscam os benefícios probióticos</strong> reais para
+                    a saúde.</p>
             </div>
         </section>
 
-        <!-- Estratégias por Nicho -->
-        <section class="mt-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 text-center">Públicos-Alvo & Posicionamento
-            </h2>
-
-            <div class="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-8 xl:grid-cols-3">
-
-                <!-- Nicho 1 -->
-                <article
-                    class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100 relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <svg class="w-24 h-24 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"
-                                clip-rule="evenodd"></path>
-                        </svg>
+        <!-- Perfis e Comportamento -->
+        <section class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 kinetic-text border-b border-[rgba(255,255,255,0.08)] pb-4">
+                Análise Comportamental e Motivações</h2>
+            <div class="glass-card p-8 analytical-mode">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-[#00e800] font-sans mb-3 text-sm uppercase tracking-wider">Fatores
+                            Decisivos de Compra</h4>
+                        <ol class="list-decimal pl-5 space-y-2 mb-6">
+                            <li><strong>Saúde e Funcionalidade:</strong> O claim principal (probióticos, imunidade).
+                            </li>
+                            <li><strong>Sensorial (Sabor):</strong> Descoberta de notas frutadas e florais. Sabores
+                                preferidos: maracujá, hibisco, uva, frutas vermelhas e gengibre.</li>
+                            <li><strong>Preço e Acessibilidade.</strong></li>
+                        </ol>
+                        <p>O consumo médio é de 1 a 2 copos diários. A difusão do produto ganha tração acentuada via
+                            "boca a boca" e influência de comunidades em redes sociais, consolidando seu caráter de
+                            tribo.</p>
                     </div>
-                    <h4 class="text-sm font-bold text-green-600 uppercase tracking-wider mb-2">Lifestyle Saudável</h4>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 tracking-tight">Os Puristas Funcionais</h3>
-                    <p class="text-gray-600 mb-6 text-sm">Mulheres, alta escolaridade (Geração Y e Z), focadas em
-                        imunidade, naturalidade e prevenção.</p>
-                    <div class="bg-gray-50 rounded-2xl p-4 text-sm">
-                        <strong class="block text-gray-900 mb-1">Estratégia:</strong>
-                        Rótulos "limpos", ausência de pasteurização, menção direta de probióticos e saúde intestinal.
-                        Sabores: gengibre e hibisco.
-                    </div>
-                </article>
-
-                <!-- Nicho 2 -->
-                <article
-                    class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100 relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <svg class="w-24 h-24 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-sm font-bold text-purple-600 uppercase tracking-wider mb-2">Alternativos & Craft
-                    </h4>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 tracking-tight">O "Não Alcoólico" Complexo</h3>
-                    <p class="text-gray-600 mb-6 text-sm">Geeks sensoriais, fãs de cerveja artesanal e cafés especiais
-                        que buscam em bebidas fermentadas um proxy para momentos sociais.</p>
-                    <div class="bg-gray-50 rounded-2xl p-4 text-sm">
-                        <strong class="block text-gray-900 mb-1">Estratégia:</strong>
-                        Foco no craft, terroir do chá, lotes únicos (single batch). Forte presença em cafeterias premium
-                        e bares de mixologia.
-                    </div>
-                </article>
-
-                <!-- Nicho 3 -->
-                <article
-                    class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-gray-100 relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <svg class="w-24 h-24 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-2">B2B Institucional</h4>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4 tracking-tight">Scale-up & Padronização</h3>
-                    <p class="text-gray-600 mb-6 text-sm">Escolas, restaurantes corporativos, hotéis e refeitórios
-                        buscando a "venda fácil" como alternativa aos refrigerantes adoçados.</p>
-                    <div class="bg-gray-50 rounded-2xl p-4 text-sm">
-                        <strong class="block text-gray-900 mb-1">Estratégia:</strong>
-                        Latas de 269ml a 350ml, preços competitivos por volume, discursos de fácil digestão, sabor mais
-                        neutro/fácil.
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Adjacências Claras -->
-        <section class="mt-24 p-10 bg-kombucha-800 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
-            <div
-                class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-white opacity-5 mix-blend-overlay">
-            </div>
-            <div
-                class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-amber-500 opacity-10 mix-blend-overlay">
-            </div>
-
-            <h2 class="text-3xl md:text-4xl font-bold mb-8 relative z-10">Adjacências e Alternativas (Portfólio
-                Expansivo)</h2>
-            <div class="grid md:grid-cols-2 gap-8 relative z-10">
-                <div class="space-y-4">
-                    <div class="border-l-4 border-amber-500 pl-4 py-1">
-                        <h4 class="text-xl font-semibold">Kefir (Água & Leite)</h4>
-                        <p class="text-kombucha-200 text-sm mt-1">O kefir de água é o irmão mais próximo. Ideal para ser
-                            lançado side-by-side no nicho vegano. Kefir de leite foca na saúde láctea das famílias.</p>
-                    </div>
-                    <div class="border-l-4 border-amber-500 pl-4 py-1">
-                        <h4 class="text-xl font-semibold">Variações: Jun Tea & Himalaia</h4>
-                        <p class="text-kombucha-200 text-sm mt-1">Ótimas para fugir do estigma da cafeína e atrair
-                            clientes de chá verde e adoçantes não refinados (mel).</p>
-                    </div>
-                </div>
-                <div class="space-y-4">
-                    <div class="border-l-4 border-amber-500 pl-4 py-1">
-                        <h4 class="text-xl font-semibold">Hard Kombucha (Alcoólicos)</h4>
-                        <p class="text-kombucha-200 text-sm mt-1">Teor entre 4-6%. Produto em alta para ocasiões
-                            noturnas. Cobre o público que quer uma opção etílica "sem culpa", light-calorie.</p>
-                    </div>
-                    <div class="border-l-4 border-amber-500 pl-4 py-1">
-                        <h4 class="text-xl font-semibold">Águas Probióticas</h4>
-                        <p class="text-kombucha-200 text-sm mt-1">Para paladares extremante clean. Sem o dulçor das
-                            frutas nem a complexidade da fermentação acética profunda.</p>
+                    <div>
+                        <h4 class="font-bold text-[#00e800] font-sans mb-3 text-sm uppercase tracking-wider">O que Gera
+                            Valor Percebido no Brasil</h4>
+                        <ul class="space-y-3 font-sans text-sm text-gray-300">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle"
+                                    class="text-[#00e800] w-5 h-5 flex-shrink-0"></i> Preferência por escala
+                                <strong>artesanal</strong> e garrafas de <strong>vidro retornável</strong> (~250ml).
+                            </li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle"
+                                    class="text-[#00e800] w-5 h-5 flex-shrink-0"></i> Rótulos limpos e transparentes:
+                                lista de ingredientes real, modo de conservação e indicação clara de doçura/acidez.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle"
+                                    class="text-[#00e800] w-5 h-5 flex-shrink-0"></i> Diferenciais críticos: orgânico
+                                certificado, não pasteurizado e ausência de adoçantes artificiais.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer/CTA -->
-        <section class="text-center mt-20 pb-10">
-            <p class="text-gray-500 font-medium font-heading">Criado via Analista de Estratégia [YOLO Mode]. Para
-                apresentações executivas ou tabelas em Excel, acione novos comandos.</p>
+        <!-- Nichos Estratégicos -->
+        <section class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 kinetic-text border-b border-[rgba(255,255,255,0.08)] pb-4">
+                Modelagem de Nichos & Posicionamento B2C/B2B</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="glass-card p-6 border-t-4" style="border-top-color: #00e800;">
+                    <h3 class="text-xl font-bold mb-3">1. Lifestyle Saudável</h3>
+                    <p class="text-sm text-gray-400 mb-4 h-16">Público fitness/wellness buscando rótulos limpos e
+                        prevenção de saúde (probióticos reais).</p>
+                    <div class="bg-[rgba(0,0,0,0.2)] p-4 rounded-xl">
+                        <strong class="text-[#00e800] text-xs uppercase tracking-wide">Posicionamento:</strong>
+                        <p class="text-sm text-gray-300 mt-1">Ênfase em saúde intestinal (menos açúcar vs.
+                            refrigerante). Transparência total da não-pasteurização.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 border-t-4" style="border-top-color: #00e800;">
+                    <h3 class="text-xl font-bold mb-3">2. Veganos & Restrições</h3>
+                    <p class="text-sm text-gray-400 mb-4 h-16">Alergênicos ou veganos consumindo fermentados como kefir
+                        de água como alternativa aos lácteos.</p>
+                    <div class="bg-[rgba(0,0,0,0.2)] p-4 rounded-xl">
+                        <strong class="text-[#00e800] text-xs uppercase tracking-wide">Posicionamento:</strong>
+                        <p class="text-sm text-gray-300 mt-1">Linhas sem cafeína (kombucha do Himalaia), certificações
+                            cruelty-free e substituição direta a iogurtes probióticos.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 border-t-4" style="border-top-color: #00e800;">
+                    <h3 class="text-xl font-bold mb-3">3. Craft & Coquetelaria (Geração Y/Z)</h3>
+                    <p class="text-sm text-gray-400 mb-4 h-16">O "não alcoólico" complexo para geeks sensoriais,
+                        frequentadores de cafeterias e eventos noturnos.</p>
+                    <div class="bg-[rgba(0,0,0,0.2)] p-4 rounded-xl">
+                        <strong class="text-[#00e800] text-xs uppercase tracking-wide">Posicionamento:</strong>
+                        <p class="text-sm text-gray-300 mt-1">Branding disruptivo, colaborações com chefs e bartenders.
+                            Hard Kombucha e mixologia (mocktails).</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 border-t-4" style="border-top-color: #00e800;">
+                    <h3 class="text-xl font-bold mb-3">4. B2B Institucional</h3>
+                    <p class="text-sm text-gray-400 mb-4 h-16">Escolas, restaurantes corporativos, clubes de assinatura
+                        online e spas médicos.</p>
+                    <div class="bg-[rgba(0,0,0,0.2)] p-4 rounded-xl">
+                        <strong class="text-[#00e800] text-xs uppercase tracking-wide">Posicionamento:</strong>
+                        <p class="text-sm text-gray-300 mt-1">Padronização extrema em lata. "Substituto seguro de
+                            refrigerantes" em cardápios. Foco em volume D2C e assinaturas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Expansão de Portfólio -->
+        <section class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 kinetic-text border-b border-[rgba(255,255,255,0.08)] pb-4">
+                Extensão de Portfólio e Produtos Transitórios</h2>
+            <div class="glass-card p-8 analytical-mode">
+                <p class="mb-6">Para capturar a "prateleira de bebidas funcionais" de forma agressiva, o mercado se
+                    diversifica introduzindo produtos análogos que atendem micro-necessidades específicas:</p>
+
+                <div class="grid md:grid-cols-2 gap-6 font-sans text-base">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-3"><i data-lucide="droplet" class="text-[#00e800]"></i>
+                            <strong>Kefir de Água:</strong> Probiótico irmão, 100% sem chá/cafeína.</div>
+                        <div class="flex items-center gap-3"><i data-lucide="leaf" class="text-[#00e800]"></i>
+                            <strong>Jun Tea:</strong> Fermentado com mel. Premium, leve e elegante.</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-3"><i data-lucide="wine" class="text-[#00e800]"></i>
+                            <strong>Hard Kombucha:</strong> 4 a 6% de álcool. Para a noite "sem culpa".</div>
+                        <div class="flex items-center gap-3"><i data-lucide="activity" class="text-[#00e800]"></i>
+                            <strong>Águas Probióticas:</strong> Limpas, sem sabor intenso. Substituem águas saborizadas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="text-center pt-8">
+            <button class="ghost-neon-btn">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Acessar Dados Completos
+            </button>
         </section>
 
     </main>
 
+    <footer
+        class="w-full py-8 text-center text-sm text-[rgba(255,255,255,0.5)] border-t border-[rgba(255,255,255,0.05)] mt-12 bg-[#04101b]">
+        <div class="max-w-5xl mx-auto px-4">
+            &copy; 2026 Live Consultoria – Inovação, Elegância e Performance Absoluta.<br>
+            <span class="mt-2 block">&#8354; Powered by <a href="mailto:cleberdonato@ecossistemalive.com.br"
+                    class="text-[#00e800] hover:underline transition-all">Cléber Donato</a>.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Lógica Flashlight (Distorção da Camada Luz)
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                const flashlight = document.getElementById('flashlight');
+                flashlight.style.setProperty('--x', `${e.clientX}px`);
+                flashlight.style.setProperty('--y', `${e.clientY}px`);
+            }
+        });
+
+        // IA Simificada (Modo Analítico Baseado no Tempo de Permanência)
+        // Se o usuário passar de 30s na página, adaptamos a UI suavemente.
+        setTimeout(() => {
+            const analyticalSections = document.querySelectorAll('.analytical-mode p');
+            analyticalSections.forEach(el => {
+                el.style.opacity = '1';
+                el.style.transition = 'opacity 2s ease';
+            });
+            console.log("Modo Analítico: Ativado.");
+        }, 30000);
+    </script>
 </body>
 
 </html>
